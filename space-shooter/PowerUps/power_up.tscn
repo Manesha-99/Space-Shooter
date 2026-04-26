@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://8b5a62chaa5h"]
+
+[ext_resource type="Script" uid="uid://d16m5tt34201k" path="res://PowerUps/power_up.gd" id="1_y6ppb"]
+[ext_resource type="Texture2D" uid="uid://cj86jx6h12qah" path="res://Textures/pickup_sheet.png" id="2_1hv0c"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yr83r"]
+radius = 33.24154
+
+[node name="PowerUp" type="Area2D"]
+script = ExtResource("1_y6ppb")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("2_1hv0c")
+region_enabled = true
+region_rect = Rect2(282, 6, 186, 186)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_yr83r")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+rect = Rect2(-33, -34, 65, 66)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

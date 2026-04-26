@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://vri4atrhx3xj"]
+
+[ext_resource type="PackedScene" uid="uid://b8rwoulinyvx4" path="res://Enemy/slow_shooter.tscn" id="1_wo2ta"]
+[ext_resource type="Script" uid="uid://wigfmmvcygti" path="res://Enemy/bouncer_slow_shooter.gd" id="2_l0toq"]
+
+[node name="BouncerSlowShooter" instance=ExtResource("1_wo2ta")]
+script = ExtResource("2_l0toq")
+horizontalSpeed = 60.0
+verticalSpeed = 40
+health = 20

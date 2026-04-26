@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://bylsdcxd40v3l"]
+
+[ext_resource type="Texture2D" uid="uid://wo8h6rlrnxs3" path="res://Textures/laserRed.png" id="1_2dao8"]
+[ext_resource type="Script" uid="uid://bq647kmt2chif" path="res://Bullet/bullet.gd" id="1_4qwpv"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4qwpv"]
+radius = 5.0
+height = 34.0
+
+[node name="Bullet" type="Area2D"]
+script = ExtResource("1_4qwpv")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_2dao8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_4qwpv")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+rect = Rect2(-10, -18, 20, 36)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

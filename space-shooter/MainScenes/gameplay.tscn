@@ -1,0 +1,50 @@
+[gd_scene load_steps=8 format=3 uid="uid://dntxrrbt1sc21"]
+
+[ext_resource type="PackedScene" uid="uid://4xq8bobemhwl" path="res://Player/player.tscn" id="1_dmsrt"]
+[ext_resource type="Texture2D" uid="uid://din23begl68vu" path="res://Textures/backgroundColor.png" id="1_ewbf5"]
+[ext_resource type="Texture2D" uid="uid://b6x7aq4uqmhr1" path="res://Textures/starBig.png" id="2_0grbb"]
+[ext_resource type="PackedScene" uid="uid://brmy22iqxf6ki" path="res://HUD/hud.tscn" id="5_2x61r"]
+[ext_resource type="PackedScene" uid="uid://cu8jssaumjk7" path="res://Spawner/spawner.tscn" id="5_uixu5"]
+[ext_resource type="Script" uid="uid://dbyicpnbsmmok" path="res://Camera/camera.gd" id="6_i6y8e"]
+[ext_resource type="Script" path="res://MainScenes/game_controller.gd" id="7_controller"]
+
+[node name="Gameplay" type="Node"]
+script = ExtResource("7_controller")
+
+[node name="BackgroundColor" type="Sprite2D" parent="."]
+z_index = -100
+position = Vector2(1.5258789e-05, 6.1035156e-05)
+scale = Vector2(2.9933333, 4.0266666)
+texture = ExtResource("1_ewbf5")
+centered = false
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="BackgroundColor"]
+position = Vector2(76.259796, 1.2417066)
+amount = 25
+texture = ExtResource("2_0grbb")
+lifetime = 6.5
+emission_shape = 3
+emission_rect_extents = Vector2(75, 1)
+direction = Vector2(0, 1)
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 12.86
+initial_velocity_max = 28.0
+angle_min = 20.0
+angle_max = 90.0
+scale_amount_min = 0.1
+scale_amount_max = 0.5
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" parent="CanvasLayer" instance=ExtResource("5_2x61r")]
+
+[node name="Player" parent="." instance=ExtResource("1_dmsrt")]
+position = Vector2(223, 291)
+
+[node name="Spawner" parent="." instance=ExtResource("5_uixu5")]
+position = Vector2(226, -57)
+
+[node name="Camera" type="Camera2D" parent="."]
+anchor_mode = 0
+script = ExtResource("6_i6y8e")

@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://cu8jssaumjk7"]
+
+[ext_resource type="Script" uid="uid://cjbrruyggct02" path="res://Spawner/spawner.gd" id="1_10h3l"]
+
+[node name="Spawner" type="Node2D"]
+script = ExtResource("1_10h3l")
+
+[node name="spawnTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="PowerUpSpawnTimer" type="Timer" parent="."]
+
+[connection signal="timeout" from="spawnTimer" to="." method="_on_spawn_timer_timeout"]
+[connection signal="timeout" from="PowerUpSpawnTimer" to="." method="_on_power_up_spawn_timer_timeout"]

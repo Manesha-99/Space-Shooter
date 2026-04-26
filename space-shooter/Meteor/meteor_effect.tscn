@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://dsa265d5aaw6x"]
+
+[ext_resource type="Texture2D" uid="uid://bajm7vkksfr64" path="res://Textures/meteorSmall.png" id="1_kjqoi"]
+[ext_resource type="Script" uid="uid://tcn65fpyq516" path="res://Meteor/meteor_effect.gd" id="2_3rv7w"]
+
+[sub_resource type="Gradient" id="Gradient_3rv7w"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="MeteorEffect" type="CPUParticles2D"]
+position = Vector2(-1, 0)
+emitting = false
+texture = ExtResource("1_kjqoi")
+lifetime = 5.4399999999999995
+one_shot = true
+explosiveness = 1.0
+emission_shape = 1
+emission_sphere_radius = 22.94
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 25.0
+initial_velocity_max = 50.0
+angular_velocity_min = 0.4
+angular_velocity_max = 0.4
+scale_amount_min = 0.4
+color_ramp = SubResource("Gradient_3rv7w")
+script = ExtResource("2_3rv7w")

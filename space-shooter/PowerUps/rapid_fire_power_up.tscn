@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://yqkfggd306ic"]
+
+[ext_resource type="PackedScene" uid="uid://8b5a62chaa5h" path="res://PowerUps/power_up.tscn" id="1_e8pvu"]
+[ext_resource type="Script" uid="uid://bvu3nvcekua0x" path="res://PowerUps/rapid_fire_power_up.gd" id="2_3kseb"]
+
+[node name="RapidFirePowerUp" instance=ExtResource("1_e8pvu")]
+script = ExtResource("2_3kseb")
+rapidFireTime = 4.0
+
+[node name="Sprite2D" parent="." index="0"]
+region_rect = Rect2(532, 6, 186, 186)

@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://8prnbp3xn1qs"]
+
+[ext_resource type="Script" uid="uid://e3im6f8l8k8l" path="res://Meteor/meteor.gd" id="1_v21uo"]
+[ext_resource type="Texture2D" uid="uid://bp80gd4owlpvt" path="res://Textures/meteorBig.png" id="1_y7oi0"]
+
+[node name="Meteor" type="Area2D" groups=["damageble"]]
+script = ExtResource("1_v21uo")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_y7oi0")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+visible = false
+polygon = PackedVector2Array(-42, -42, 15, -55, 61, -17, 68, 32, 16, 56, -21, 28, -54, 28, -68, -6)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+visible = false
+rect = Rect2(-68, -59, 137, 115)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://celx8ukl27v1j"]
+
+[ext_resource type="Texture2D" uid="uid://b3byxyg3uatpb" path="res://Textures/enemyUFO.png" id="1_2pb1h"]
+[ext_resource type="Script" uid="uid://bqurv2phk2p8b" path="res://Enemy/enemy.gd" id="1_px1sc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_px1sc"]
+radius = 47.042534
+
+[node name="Enemy" type="Area2D" groups=["damageble"]]
+script = ExtResource("1_px1sc")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_2pb1h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_px1sc")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+rect = Rect2(-48, -48, 95, 95)
+
+[node name="FiringPositions" type="Node2D" parent="."]
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

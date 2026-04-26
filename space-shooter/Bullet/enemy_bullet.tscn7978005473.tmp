@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3 uid="uid://bm86x8vmqso7x"]
+
+[ext_resource type="PackedScene" uid="uid://bylsdcxd40v3l" path="res://Bullet/bullet.tscn" id="1_03hmu"]
+[ext_resource type="Script" uid="uid://chdh14ujgw4au" path="res://Bullet/enemy_bullet.gd" id="2_81rn3"]
+[ext_resource type="Texture2D" uid="uid://dsjsuli64sqbd" path="res://Textures/laserGreen.png" id="2_p75hf"]
+
+[node name="EnemyBullet" instance=ExtResource("1_03hmu")]
+script = ExtResource("2_81rn3")
+
+[node name="Sprite2D" parent="." index="0"]
+texture = ExtResource("2_p75hf")
+
+[node name="VisibleOnScreenNotifier2D" parent="." index="2"]
+rect = Rect2(-5, -17, 10, 34)

@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://b8rwoulinyvx4"]
+
+[ext_resource type="PackedScene" uid="uid://celx8ukl27v1j" path="res://Enemy/enemy.tscn" id="1_2jmr7"]
+[ext_resource type="Script" uid="uid://blgtn3wre5bqs" path="res://Enemy/slow_shooter.gd" id="2_40cg1"]
+[ext_resource type="Texture2D" uid="uid://gyki44g5havy" path="res://Textures/enemyShip.png" id="3_f1ve2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cpc73"]
+size = Vector2(69, 33)
+
+[node name="SlowShooter" instance=ExtResource("1_2jmr7")]
+script = ExtResource("2_40cg1")
+verticalSpeed = 50
+health = 40
+
+[node name="Sprite2D" parent="." index="0"]
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("3_f1ve2")
+
+[node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(0.5, -0.5)
+shape = SubResource("RectangleShape2D_cpc73")
+
+[node name="VisibleOnScreenNotifier2D" parent="." index="2"]
+rect = Rect2(-35, -17, 70, 35)
+
+[node name="LeftGun" type="Node2D" parent="FiringPositions" index="0"]
+position = Vector2(-17, 18)
+
+[node name="RightGun" type="Node2D" parent="FiringPositions" index="1"]
+position = Vector2(18, 19)
+
+[node name="FireTimer" type="Timer" parent="." index="4"]
+autostart = true
+
+[connection signal="timeout" from="FireTimer" to="." method="_on_fire_timer_timeout"]

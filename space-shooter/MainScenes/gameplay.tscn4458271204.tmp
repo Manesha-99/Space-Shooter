@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3 uid="uid://dntxrrbt1sc21"]
+
+[ext_resource type="PackedScene" uid="uid://4xq8bobemhwl" path="res://Player/player.tscn" id="1_dmsrt"]
+[ext_resource type="Texture2D" uid="uid://din23begl68vu" path="res://Textures/backgroundColor.png" id="1_ewbf5"]
+[ext_resource type="Texture2D" uid="uid://b6x7aq4uqmhr1" path="res://Textures/starBig.png" id="2_0grbb"]
+[ext_resource type="PackedScene" uid="uid://8prnbp3xn1qs" path="res://Meteor/meteor.tscn" id="4_3tnba"]
+
+[node name="Gameplay" type="Node2D"]
+position = Vector2(-2, 0)
+
+[node name="BackgroundColor" type="Sprite2D" parent="."]
+position = Vector2(1.5258789e-05, 6.1035156e-05)
+scale = Vector2(2.9766665, 4.0266666)
+texture = ExtResource("1_ewbf5")
+centered = false
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="BackgroundColor"]
+position = Vector2(76.259796, 1.2417066)
+amount = 25
+texture = ExtResource("2_0grbb")
+lifetime = 6.5
+emission_shape = 3
+emission_rect_extents = Vector2(75, 1)
+direction = Vector2(0, 1)
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 12.86
+initial_velocity_max = 28.0
+angle_min = 20.0
+angle_max = 90.0
+scale_amount_min = 0.1
+scale_amount_max = 0.5
+
+[node name="Player" parent="." instance=ExtResource("1_dmsrt")]
+position = Vector2(223, 291)
+
+[node name="Meteor" parent="." instance=ExtResource("4_3tnba")]
+position = Vector2(315, 55)

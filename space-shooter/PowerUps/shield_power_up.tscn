@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://q7fo8axwnri0"]
+
+[ext_resource type="PackedScene" uid="uid://8b5a62chaa5h" path="res://PowerUps/power_up.tscn" id="1_bis0k"]
+[ext_resource type="Script" uid="uid://dbanl5gb034mu" path="res://PowerUps/shield_power_up.gd" id="2_qienv"]
+
+[node name="ShieldPowerUp" instance=ExtResource("1_bis0k")]
+script = ExtResource("2_qienv")
+shieldTime = 6.0

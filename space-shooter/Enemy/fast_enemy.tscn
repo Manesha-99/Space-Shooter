@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://d1n3ho4gfluyf"]
+
+[ext_resource type="PackedScene" uid="uid://celx8ukl27v1j" path="res://Enemy/enemy.tscn" id="1_4sc6u"]
+[ext_resource type="Script" uid="uid://fg5vdysshyj0" path="res://Enemy/fast_enemy.gd" id="2_a2oy4"]
+
+[node name="FastEnemy" instance=ExtResource("1_4sc6u")]
+scale = Vector2(0.75, 0.75)
+script = ExtResource("2_a2oy4")
+rotationRate = 40
